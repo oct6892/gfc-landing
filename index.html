@@ -123,4 +123,14 @@ Object.entries(galleries).forEach(([key,data])=>{const main=document.getElementB
   });
 })();
 </script>
+<style id="kakao-floating-style">
+.kakao-float{position:fixed;right:24px;bottom:24px;z-index:25;display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#FEE500;color:#191600;border:1px solid rgba(16,29,49,.18);box-shadow:0 10px 26px rgba(9,19,33,.32);font-size:12px;font-weight:700;letter-spacing:-.02em;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.kakao-float:hover{transform:translateY(-2px);background:#F5DC00;box-shadow:0 14px 30px rgba(9,19,33,.4)}
+.kakao-float svg{width:18px;height:18px;flex:0 0 18px;fill:#191600}
+@media(max-width:800px){.kakao-float{display:none}}
+</style>
+<a class="kakao-float" href="https://open.kakao.com/o/sVBtIkQi" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅 문의">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.78l-.96 3.56c-.08.3.26.54.52.37l4.18-2.78c.5.05 1.02.07 1.55.07 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+  <span>카카오 상담</span>
+</a>
 </body></html>
