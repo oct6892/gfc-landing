@@ -361,6 +361,141 @@ section.ending-cta.ending-image-cta .ending-hotspot:hover,section.ending-cta.end
   }
 }
 </style>
+<style id="opening-quote-border-hover">
+.opening-quote{
+  transition:border-left-color .24s ease,box-shadow .24s ease;
+}
+@media (hover:hover){
+  .opening-quote:hover{
+    border-left-color:#e3c486 !important;
+    box-shadow:inset 2px 0 0 #e3c486,0 0 0 1px rgba(197,162,99,.55);
+  }
+}
+</style>
+<style id="role-intro-right-border-hover">
+.role-intro > :last-child,
+.role-intro aside,
+.role-intro .role-card,
+.role-intro .value-card{
+  position:relative;
+  border:1px solid rgba(197,162,99,.24);
+  transition:border-color .24s ease,box-shadow .24s ease;
+}
+@media (hover:hover){
+  .role-intro > :last-child:hover,
+  .role-intro aside:hover,
+  .role-intro .role-card:hover,
+  .role-intro .value-card:hover{
+    border-color:#e3c486 !important;
+    box-shadow:0 0 0 1px rgba(227,196,134,.55),0 10px 24px rgba(0,0,0,.22);
+  }
+}
+</style>
+<style id="stats-border-hover">
+.stats-grid .stat{
+  position:relative;
+  transition:box-shadow .24s ease;
+}
+.stats-grid .stat strong{
+  transition:text-shadow .24s ease,filter .24s ease;
+}
+@media (hover:hover){
+  .stats-grid .stat:hover{
+    box-shadow:inset 0 2px 0 #e3c486,inset 0 0 0 1px rgba(227,196,134,.55);
+    z-index:1;
+  }
+  .stats-grid .stat:hover strong{
+    filter:brightness(1.08);
+    text-shadow:0 0 14px rgba(227,196,134,.22);
+  }
+}
+</style>
+<style id="system-item-no-vertical-border">
+.system-panel .system-item,
+.system-item{
+  border-left:0 !important;
+  border-right:0 !important;
+  padding-left:4px !important;
+  padding-right:4px !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+@media (hover:hover){
+  .system-panel .system-item:hover,
+  .system-item:hover{
+    border-left:0 !important;
+    border-right:0 !important;
+    border-top-color:rgba(227,196,134,.65) !important;
+    border-bottom-color:rgba(227,196,134,.65) !important;
+    box-shadow:inset 0 1px 0 rgba(227,196,134,.45),inset 0 -1px 0 rgba(227,196,134,.45) !important;
+    transform:none !important;
+  }
+}
+</style>
+<style id="system-panel-lines-restore">
+/* 1) 최상단 패널 가로줄 제거 + 헤드라인 상/하 가로선 차등 유지 */
+.system-panel{
+  border-top:0 !important;
+  padding-top:0 !important;
+}
+.system-panel > h3{
+  border-top:2px solid rgba(255,255,255,.32) !important;
+  border-bottom:2px solid rgba(227,196,134,.62) !important;
+  padding-top:16px !important;
+  padding-bottom:14px !important;
+  margin-bottom:0 !important;
+}
+
+/* 2) 우측 첫 항목(NEXT CEO 아카데미) 상단 가로선 복원 및 좌우 정렬 통일 */
+.system-panel .system-item:first-child,
+.system-panel .support-list .system-item:first-child{
+  border-top:1px solid rgba(255,255,255,.25) !important;
+}
+.system-panel .system-item{
+  border-left:0 !important;
+  border-right:0 !important;
+}
+@media (hover:hover){
+  .system-panel .system-item:first-child:hover,
+  .system-panel .support-list .system-item:first-child:hover{
+    border-top-color:rgba(227,196,134,.65) !important;
+  }
+}
+</style>
+<style id="income-subtle-border-hover">
+.income-highlight > div,
+.income-two .income-panel{
+  position:relative;
+  transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+@media (hover:hover){
+  /* 상단 3칸: 1px 구분선/그리드 유지 + 따뜻한 샌드 톤 미세 전환 */
+  .income-highlight > div:hover{
+    background-color:#f3efe6 !important;
+    box-shadow:inset 0 0 0 1px rgba(197,162,99,.68);
+    z-index:1;
+  }
+  /* 하단 2열 패널: 기존 밝은 톤에서 살짝 다른 스톤/리넨 톤으로 전환 */
+  .income-two .income-panel:hover{
+    background-color:#f5f4f0 !important;
+    border-color:rgba(197,162,99,.75) !important;
+    box-shadow:0 6px 18px rgba(23,37,61,.06);
+  }
+}
+</style>
+<style id="example-grid-border-hover">
+.income-example .example-grid > div{
+  border:1px solid rgba(255,255,255,.16);
+  transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+@media (hover:hover){
+  .income-example .example-grid > div:hover{
+    background-color:rgba(255,255,255,.05) !important;
+    border-color:rgba(227,196,134,.72) !important;
+    box-shadow:inset 0 0 0 1px rgba(197,162,99,.32),0 8px 20px rgba(0,0,0,.22);
+  }
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top">GFC<small>GROUP FINANCIAL CONSULTANT</small></a><nav class="navlinks"><a href="#meaning">GFC란</a><a href="#market">시장과 활동</a><a href="#system">지원 시스템</a><a href="#income">소득과 보상</a><a href="#stories">성공 사례</a></nav></div></header>
