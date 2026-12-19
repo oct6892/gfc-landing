@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d31">
@@ -51,6 +51,316 @@
   border-color:#fff !important;
 }
 </style>
+
+
+<style id="disc-acc-style">
+section.disclaimer.disclaimer-dark{padding:22px 0 28px;background:#132238;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.disclaimer-dark .disc-heading{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#c9b48a;margin-bottom:10px}
+.disclaimer-dark .disc-accordion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.disclaimer-dark .disc-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.disclaimer-dark .disc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:transparent;border:0;color:#eef2f7;font-size:12px;font-weight:700;cursor:pointer;text-align:left}
+.disclaimer-dark .disc-trigger:hover{background:rgba(255,255,255,.06)}
+.disclaimer-dark .disc-title-wrap{display:inline-flex;align-items:center;gap:7px}
+.disclaimer-dark .disc-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 5px;border-radius:4px;font-size:10px;font-weight:700;color:#d6be8d;background:rgba(214,190,141,.14);border:1px solid rgba(214,190,141,.28)}
+.disclaimer-dark .disc-sign{color:#c9b48a;font-size:14px;line-height:1}
+.disclaimer-dark .disc-panel{padding:2px 13px 13px;border-top:1px solid rgba(255,255,255,.08)}
+.disclaimer-dark .disc-panel[hidden]{display:none !important}
+.disclaimer-dark .disc-panel p{position:relative;margin:8px 0 0;padding-left:14px;font-size:11px;line-height:1.48;color:#c3cedb;word-break:keep-all}
+.disclaimer-dark .disc-panel p::before{content:"▸";position:absolute;left:0;top:0;color:#c9b48a;font-size:10px;line-height:1.55}
+@media(max-width:900px){.disclaimer-dark .disc-accordion{grid-template-columns:1fr}}
+</style>
+
+<style id="ending-cta-style">
+section.ending-cta.ending-image-cta{padding:28px 0;background:#0d1829;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.ending-img-wrap{max-width:1120px}
+.ending-img-frame{position:relative;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.35);background:#09111e}
+.ending-img{display:block;width:100%;height:auto;max-width:100%}
+.ending-hotspot{position:absolute;right:6.2%;bottom:9.5%;width:21.4%;height:8.1%;border-radius:999px;background:transparent;border:0;cursor:pointer;transition:background-color .16s ease}
+.ending-hotspot:hover,.ending-hotspot:focus-visible{background:rgba(255,255,255,.12);box-shadow:none;outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){section.ending-cta.ending-image-cta{padding:20px 0}.ending-img-frame{border-radius:10px}.ending-hotspot{right:5.3%;bottom:8.8%;width:26.5%;height:9.6%}}.ending-img-frame{border-radius:10px}.ending-hotspot{right:4.8%;bottom:6.8%;width:28%;height:15.5%}}
+</style>
+<style id="ending-hotspot-100l">
+section.ending-cta.ending-image-cta .ending-hotspot{right:8.2% !important;bottom:9.4% !important;width:19.7% !important;height:8.1% !important;border-radius:999px !important}
+section.ending-cta.ending-image-cta .ending-hotspot:hover,section.ending-cta.ending-image-cta .ending-hotspot:focus-visible{background:rgba(255,255,255,.12) !important;box-shadow:none !important}
+@media(max-width:760px){section.ending-cta.ending-image-cta .ending-hotspot{right:7.5% !important;bottom:8.7% !important;width:24.3% !important;height:9.4% !important}}
+</style>
+<style id="card-hover-invert">
+:root{
+  --gfc-card-hover-bg:#162238;
+  --gfc-card-hover-border:#c5a263;
+  --gfc-card-hover-text:#f7f8fa;
+  --gfc-card-hover-muted:#cbd5e1;
+  --gfc-card-hover-accent:#e3c486;
+}
+.plan-card,.sm-card,.expert-card,.award-box{
+  transition:background-color .28s ease,color .28s ease,border-color .28s ease,transform .28s ease,box-shadow .28s ease;
+}
+.plan-pills > *,.plan-pills a,.plan-pills button,.plan-pills span{
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+}
+@media (hover:hover){
+  .plan-card:hover,.sm-card:hover,.expert-card:hover,.award-box:hover{
+    background-color:var(--gfc-card-hover-bg) !important;
+    border-color:var(--gfc-card-hover-border) !important;
+    color:var(--gfc-card-hover-text) !important;
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(15,23,42,.12);
+  }
+  .plan-card:hover :is(h2,h3,h4,strong,.title,.card-title,.plan-title),
+  .sm-card:hover :is(h2,h3,h4,strong,.title,.card-title),
+  .expert-card:hover :is(h2,h3,h4,strong,.title,.card-title),
+  .award-box:hover :is(h2,h3,h4,strong,.title,.card-title){
+    color:var(--gfc-card-hover-text) !important;
+  }
+  .plan-card:hover :is(p,.desc,.card-desc,.body,.plan-desc),
+  .sm-card:hover :is(p,.desc,.card-desc,.body),
+  .expert-card:hover :is(p,.desc,.card-desc,.body),
+  .award-box:hover :is(p,.desc,.card-desc,.body){
+    color:var(--gfc-card-hover-muted) !important;
+  }
+  .plan-card:hover :is(.num,.code,.kicker,.eyebrow,.label,.tag,[class*="meta"]),
+  .sm-card:hover :is(.num,.code,.kicker,.eyebrow,.label,.tag,[class*="meta"]),
+  .expert-card:hover :is(.num,.code,.kicker,.eyebrow,.label,.tag,[class*="meta"]),
+  .award-box:hover :is(.num,.code,.kicker,.eyebrow,.label,.tag,[class*="meta"]){
+    color:var(--gfc-card-hover-accent) !important;
+  }
+  .plan-pills > :hover,.plan-pills a:hover,.plan-pills button:hover,.plan-pills span:hover{
+    background-color:var(--gfc-card-hover-bg) !important;
+    border-color:var(--gfc-card-hover-border) !important;
+    color:var(--gfc-card-hover-accent) !important;
+  }
+}
+</style>
+<style id="four-areas-hover-invert">
+/* 상단 우측 고정 카드: 4장 카드와 어울리는 톤 다운 컬러 */
+.role-definition{
+  background:#3b424c !important;
+  background-color:#3b424c !important;
+  border-color:#9e8456 !important;
+}
+.role-definition .en{color:#dfc38c !important;}
+.role-definition h3{color:#f8fafc !important;}
+.role-definition p{color:#d6dde6 !important;}
+
+/* 4장 카드: 차분한 슬레이트 네이비 반전 (대비 완화) */
+.four-areas .area{
+  transition:background-color .26s ease,color .26s ease,border-color .26s ease,transform .26s ease,box-shadow .26s ease;
+}
+.four-areas .area .num,.four-areas .area h3,.four-areas .area p{
+  transition:color .26s ease;
+}
+@media (hover:hover){
+  .four-areas .area:hover{
+    background:#273952 !important;
+    background-color:#273952 !important;
+    border-color:#c5a263 !important;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(23,37,61,.14);
+  }
+  .four-areas .area:hover .num{color:#e3c486 !important;}
+  .four-areas .area:hover h3{color:#f8fafc !important;}
+  .four-areas .area:hover p{color:#cbd5e1 !important;}
+}
+</style>
+<style id="kpi-cards-hover-invert">
+.market-numbers > *,
+.sm-card{
+  position:relative;
+  transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+@media (hover:hover){
+  .market-numbers > *:hover,
+  .sm-card:hover{
+    background:#273952 !important;
+    background-color:#273952 !important;
+    border-color:#c5a263 !important;
+    outline:1px solid #c5a263;
+    outline-offset:-1px;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(23,37,61,.12);
+  }
+  .market-numbers > *:hover strong,
+  .market-numbers > *:hover .num,
+  .market-numbers > *:hover .value,
+  .market-numbers > *:hover h3,
+  .sm-card:hover strong,
+  .sm-card:hover .num,
+  .sm-card:hover .value,
+  .sm-card:hover h3{
+    color:#e3c486 !important;
+  }
+  .market-numbers > *:hover p,
+  .market-numbers > *:hover span,
+  .market-numbers > *:hover small,
+  .sm-card:hover p,
+  .sm-card:hover span,
+  .sm-card:hover small{
+    color:#e2e8f0 !important;
+  }
+}
+</style>
+<style id="process-steps-hover-invert">
+.process span{
+  transition:background-color .24s ease,color .24s ease,transform .24s ease,box-shadow .24s ease;
+}
+.process b{
+  transition:color .24s ease,transform .24s ease;
+}
+@media (hover:hover){
+  .process span:hover{
+    background:#273952 !important;
+    color:#e3c486 !important;
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(23,37,61,.14);
+  }
+  .process span:hover + b{
+    color:#c5a263 !important;
+    transform:translateX(2px);
+  }
+}
+</style>
+<style id="step-cards-hover">
+.csa-steps .csa-step,
+.system-item{
+  position:relative;
+  border:1px solid rgba(197,162,99,.22);
+  transition:background-color .26s ease,border-color .26s ease,transform .26s ease,box-shadow .26s ease;
+}
+.csa-steps .csa-step b,
+.csa-steps .csa-step p,
+.csa-steps .csa-step strong{
+  transition:color .26s ease;
+}
+@media (hover:hover){
+  .csa-steps .csa-step:hover,
+  .system-item:hover{
+    background-color:#2b405d !important;
+    border-color:#d4b475 !important;
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
+  }
+  .csa-steps .csa-step:hover b,
+  .csa-steps .csa-step:hover strong{
+    color:#e8cb8e !important;
+  }
+  .csa-steps .csa-step:hover p{
+    color:#e6edf5 !important;
+  }
+}
+</style>
+<style id="gtc-cards-hover-bronze">
+.training-timeline .training-step{
+  position:relative;
+  transition:background-color .26s ease,border-color .26s ease,color .26s ease,transform .26s ease,box-shadow .26s ease;
+}
+.training-timeline .training-step :is(.month,h3,p,li){
+  transition:color .26s ease;
+}
+@media (hover:hover){
+  .training-timeline .training-step:hover{
+    background-color:#36312b !important;
+    border-color:#c5a263 !important;
+    outline:1px solid #c5a263;
+    outline-offset:-1px;
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(43,36,27,.14);
+    z-index:1;
+  }
+  .training-timeline .training-step:hover .month{
+    color:#e3c486 !important;
+  }
+  .training-timeline .training-step:hover h3{
+    color:#ffffff !important;
+  }
+  .training-timeline .training-step:hover p,
+  .training-timeline .training-step:hover li{
+    color:#e7e1d6 !important;
+  }
+}
+</style>
+<style id="career-tracks-hover-distinct">
+.career-path article{
+  transition:background-color .28s ease,border-color .28s ease,color .28s ease,transform .28s ease,box-shadow .28s ease;
+}
+.career-path article :is(.eyebrow,h3,p,strong){
+  transition:color .28s ease;
+}
+@media (hover:hover){
+  /* 1) 고소득·전문가의 길: 딥 포레스트 슬레이트 */
+  .career-path article:nth-child(1):hover{
+    background-color:#1f3a36 !important;
+    border-color:#c9a96b !important;
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(19,38,35,.16);
+  }
+  .career-path article:nth-child(1):hover .eyebrow{
+    color:#e3c88e !important;
+  }
+  .career-path article:nth-child(1):hover h3{
+    color:#f8fafc !important;
+  }
+  .career-path article:nth-child(1):hover p,
+  .career-path article:nth-child(1):hover strong{
+    color:#dce9e5 !important;
+  }
+
+  /* 2) 관리자의 길: 딥 플럼/버건디 차콜 */
+  .career-path article:nth-child(2):hover{
+    background-color:#3b2730 !important;
+    border-color:#cfa87e !important;
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(42,24,32,.16);
+  }
+  .career-path article:nth-child(2):hover .eyebrow{
+    color:#e8cbb0 !important;
+  }
+  .career-path article:nth-child(2):hover h3{
+    color:#faf7f5 !important;
+  }
+  .career-path article:nth-child(2):hover p,
+  .career-path article:nth-child(2):hover strong{
+    color:#ead9de !important;
+  }
+}
+</style>
+<style id="cases-cards-hover">
+.people-grid .person{
+  display:flex;
+  flex-direction:column;
+  transition:background-color .26s ease,border-color .26s ease,transform .26s ease,box-shadow .26s ease;
+}
+.people-grid .person blockquote{
+  margin-top:auto;
+  transition:background-color .26s ease,border-color .26s ease,color .26s ease;
+}
+.people-grid .person :is(.profession,h3,.date,li){
+  transition:color .26s ease;
+}
+@media (hover:hover){
+  .people-grid .person:hover{
+    background-color:#273952 !important;
+    border-color:#c5a263 !important;
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px rgba(23,37,61,.16);
+  }
+  .people-grid .person:hover .profession{
+    color:#e3c486 !important;
+  }
+  .people-grid .person:hover h3{
+    color:#ffffff !important;
+  }
+  .people-grid .person:hover .date,
+  .people-grid .person:hover li{
+    color:#dde5ef !important;
+  }
+  .people-grid .person:hover blockquote{
+    background:rgba(255,255,255,.08) !important;
+    border-left:3px solid #e3c486 !important;
+    color:#f8fafc !important;
+  }
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top">GFC<small>GROUP FINANCIAL CONSULTANT</small></a><nav class="navlinks"><a href="#meaning">GFC란</a><a href="#market">시장과 활동</a><a href="#system">지원 시스템</a><a href="#income">소득과 보상</a><a href="#stories">성공 사례</a></nav></div></header>
@@ -79,8 +389,42 @@
 <section class="section people" id="stories"><div class="wrap"><div class="section-head"><div class="eyebrow">08 / THE PEOPLE & THEIR STORIES</div><h2>출발선은 달라도,<br>각자의 경험으로 새로운 길을 만들어갑니다.</h2><p>금융·군·IT·첫 커리어까지, 각기 다른 이력이 GFC 현장에서 하나의 경쟁력이 됩니다. 아래 사례는 활동 스펙트럼을 보여주는 참고용이며, 모든 지원자의 동일 성과를 보장하지 않습니다.</p></div><div class="people-grid"><article class="person"><div class="profession">FINANCIAL INDUSTRY</div><h3>S은행 지점장 출신 한OO GFC</h3><div class="date">1999년 5월 위촉 · 연도상 17회 수상</div><ul><li>상품에 맞는 시장 발굴</li><li>트렌드에 맞는 영업방법 제시</li><li>협회 회원 대상 세미나 마케팅</li><li>문화활동 연계 및 ROTC 활용 영업</li></ul><blockquote>“금융기관 시절 자원이 큰 도움이 되었습니다.”</blockquote></article><article class="person"><div class="profession">MILITARY LEADERSHIP</div><h3>육군대령 전역 김OO GFC</h3><div class="date">2011년 7월 위촉 · 연도상 5회 수상</div><ul><li>국방대학교 교수 경력</li><li>지인 소개 및 제조업 개척영업</li></ul><blockquote>“신의 한 수 GFC, 인생의 2막을 멋지게 장식 중이다.”</blockquote></article><article class="person"><div class="profession">CAREER START</div><h3>GFC로 사회생활을 시작한 맹O○ GFC</h3><div class="date">1993년 3월 위촉 · 연도상 30회 연속 수상</div><ul><li>2023~2025년 삼성생명 최고영예 플래티넘 수상</li><li>25세에 영업 시작, 최연소 입사로 소개</li><li>초기 인맥이 많지 않았으나 컨설팅 영업을 통해 시장 개척</li></ul><blockquote>“GFC가 된 것은, 제 인생 최고의 선택이었습니다.”</blockquote></article><article class="person"><div class="profession">BANKING & IT</div><h3>S은행 IT직군 출신 김OO GFC</h3><div class="date">2001년 4월 위촉 · 연도상 18회 수상</div><ul><li>시장을 개척하며 고객 발굴</li></ul><blockquote>“오랜 시간 안정적인 성공을 꿈꾸려면, 같이 하고 함께 성장해야 합니다.”</blockquote></article></div><div class="closing-question">남의 궤적이 아니라, 이제 당신의 판을 그려볼 차례입니다.</div><p class="small" style="text-align:center">각자의 경력과 선택은 다릅니다. 중요한 것은 본인의 경험과 적성, 활동 방식이 이 직무와 맞는지 충분히 살펴보는 것입니다.</p></div></section>
 <section class="section gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">FIELD MOMENTS</div><h2>현장에서 만나는 사람과 가능성.</h2><p>직무를 설명하는 문장만으로는 전해지지 않는 분위기가 있습니다. 라운지에서의 만남, 강연에서의 배움, 직무설명회에서의 질문과 대화를 사진으로 만나보세요.</p></div><div class="gallery-group"><div class="group-heading"><div><div class="eyebrow">01 / LOUNGE</div><h3>서울법인지역단 세미나 현장 라운지</h3></div><p>만남과 교류가 시작되는 공간</p></div><div class="group-feature"><img id="lounge-main" src="assets/lounge03.webp" alt="세미나 현장 라운지"></div><div class="group-thumbs" id="lounge-thumbs"></div><div class="group-caption" id="lounge-caption">LOUNGE · 01 / 06</div></div><div class="gallery-group"><div class="group-heading"><div><div class="eyebrow">02 / SPECIAL LECTURE</div><h3>‘행복100세자산관리연구회’ 강창희 대표 강연</h3></div><p>관점과 통찰을 나누는 배움의 시간</p></div><div class="group-feature"><img id="kang-main" src="assets/kang_lecture06.webp" alt="강창희 대표 강연 현장"></div><div class="group-thumbs" id="kang-thumbs"></div><div class="group-caption" id="kang-caption">SPECIAL LECTURE · 01 / 07</div></div><div class="gallery-group"><div class="group-heading"><div><div class="eyebrow">03 / GFC JOB SEMINAR</div><h3>삼성생명 GFC 직무설명회</h3></div><p>직무를 이해하고 질문하는 현장</p></div><div class="group-feature"><img id="job-main" src="assets/job_lecture05.webp" alt="삼성생명 GFC 직무설명회"></div><div class="group-thumbs" id="job-thumbs"></div><div class="group-caption" id="job-caption">GFC JOB SEMINAR · 01 / 06</div></div></div></section>
 <section class="section video"><div class="wrap"><div class="section-head"><div class="eyebrow">FIELD FILM</div><h2>설명보다 먼저, 현장의 분위기를 느껴보세요.</h2><p>사람들이 모이고, 이야기를 듣고, 서로의 가능성을 발견하는 현장 스케치 영상입니다.</p></div><a class="video-link" href="https://youtu.be/48V45Jly18M" target="_blank" rel="noopener" aria-label="YouTube에서 삼성생명 GFC 현장 스케치 보기"><img src="https://i.ytimg.com/vi/48V45Jly18M/maxresdefault.jpg" data-fb="0" onerror="if(this.dataset.fb==='0'){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/48V45Jly18M/sddefault.jpg';}else if(this.dataset.fb==='1'){this.dataset.fb='2';this.src='https://i.ytimg.com/vi/48V45Jly18M/hqdefault.jpg';}else{this.onerror=null;this.src='assets/lounge03.webp';}" alt="삼성생명 GFC 현장 스케치 영상 썸네일" loading="lazy"><div class="video-play"><span class="play-circle" aria-hidden="true"></span><span class="play-label">YouTube에서 현장 스케치 보기 ↗</span></div></a><div class="video-note">SAMSUNG LIFE GFC · FIELD SKETCH</div></div></section>
-<section class="disclaimer"><div class="wrap"><div class="eyebrow">IMPORTANT INFORMATION</div><h2>안내 및 유의사항</h2><p>본 페이지는 삼성생명 임직원 채용이 아닌 <strong>위촉 컨설턴트(GFC) 모집 안내 및 세미나 소개</strong>를 목적으로 합니다. GFC는 근로계약에 따른 임직원 직무와 구별되는 위촉 형태의 컨설턴트 활동입니다.</p><p>본문에 기재된 회사 지표, 시장·조직 현황, 소득(과세표준), 수수료 및 지원제도는 제공된 직무안내서에 수록된 작성·공시 기준 시점의 자료입니다. 각 수치의 기준일과 출처는 해당 항목에 표시하였으며, 현재 기준과 다를 수 있습니다.</p><p>수수료·보상·활동지원제도는 회사 정책, 보험영업지침, 위촉 조건, 개인 실적, 교육 이수 및 계약 유지 조건 등에 따라 변경되거나 지급되지 않을 수 있습니다. 지급된 수수료 및 지원금은 회사 기준에 따라 정산 또는 환수될 수 있습니다.</p><p>과거 실적과 성공 사례는 미래의 소득이나 성과를 보장하지 않습니다. 구체적인 위촉 요건, 업무 범위, 자격, 교육·지원 제도, 수수료·보상 및 환수 조건은 최신 공식 안내와 위촉 계약을 통해 반드시 확인하시기 바랍니다. 세무·법률 관련 사항은 담당 세무사·변호사 등 해당 분야 전문가의 별도 검토가 필요합니다.</p><p>보험상품 및 금융서비스의 제공은 관련 법령과 자격·등록 요건을 따르며, 본 페이지의 설명만으로 특정 보험상품 가입이나 세무·법률상 효과가 확정되는 것은 아닙니다.</p><p>※ 본 페이지에 안내된 수수료, 보상 체계, 지원 제도 및 관련 수치는 작성·안내 시점 기준 참고 자료이며, 회사의 정책 변경이나 내부 사정에 따라 달라질 수 있습니다. 페이지 내 일부 항목은 최신 변경 사항이 즉시 반영되지 않을 수 있으므로, 위촉 계약 조건, 수수료 지급 기준, 세무·비용 처리 등 중요한 최종 사항은 반드시 회사의 공식 안내 및 담당 부서를 통해 확인하시기 바랍니다.</p></div></section>
 <section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>먼저 보고, 직접 듣고,<br>충분히 확인한 뒤 결정하세요.</h2><p>세미나에서 실제 업무와 위촉 조건을 질문하고 본인에게 맞는 길인지 살펴보실 수 있습니다.</p></div><div><div class="contact-actions"><a class="btn gold js-open-seminar-modal" href="#contact" role="button">세미나 신청하기 ↗</a><a class="btn" href="https://open.kakao.com/o/sVBtIkQi" target="_blank" rel="noopener">카카오 오픈채팅 문의 ↗</a><a class="btn js-save-vcf" href="#contact" role="button">전화·연락처 저장 ↗</a></div><div class="seminar-hint">세미나 신청: 온라인 행사안내 사이트 접속 후 ‘잡세미나’ 또는 ‘JOB SEMINAR’를 검색하여 원하는 날짜의 행사를 선택해 주세요.<br>연락처 저장: 버튼을 누르면 ‘삼성생명 GFC 채용담당’ 연락처 파일을 열 수 있습니다.</div></div></div></section>
+<section class="ending-cta ending-image-cta" id="ending-cta" aria-label="GFC 커리어 비전 및 세미나 신청">
+  <div class="wrap ending-img-wrap">
+    <div class="ending-img-frame">
+      <img src="assets/Ending.png" alt="SAMSUNGLIFE GFC 법인 컨설팅 전문가 커리어 엔딩 화면" class="ending-img" loading="lazy" decoding="async" />
+      <a class="ending-hotspot" id="endingGoogleFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfdYxyvSD8PJg2I83blWL5f38LK6zxxTRMn3rN1XQ40VeuqAg/viewform" target="_blank" rel="noopener noreferrer" aria-label="GFC 세미나 신청 구글폼 열기">
+        <span class="sr-only">GFC 세미나 신청</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="disclaimer disclaimer-dark" id="disclaimer">
+  <div class="wrap">
+    <div class="disc-heading">안내 및 유의사항</div>
+    <div class="disc-accordion">
+      <div class="disc-item">
+        <button type="button" class="disc-trigger" aria-expanded="false" aria-controls="disc-panel-1">
+          <span class="disc-title-wrap"><span class="disc-badge" aria-hidden="true">01</span><span>모집 및 위촉 형태</span></span><span class="disc-sign" aria-hidden="true">+</span>
+        </button>
+        <div class="disc-panel" id="disc-panel-1" hidden><p>본 페이지는 삼성생명 임직원 채용이 아닌 <strong>위촉 컨설턴트(GFC) 모집 안내 및 세미나 소개</strong>를 목적으로 합니다. GFC는 근로계약에 따른 임직원 직무와 구별되는 위촉 형태의 컨설턴트 활동입니다.</p></div>
+      </div>
+      <div class="disc-item">
+        <button type="button" class="disc-trigger" aria-expanded="false" aria-controls="disc-panel-2">
+          <span class="disc-title-wrap"><span class="disc-badge" aria-hidden="true">02</span><span>수수료 · 지표 · 성과 기준</span></span><span class="disc-sign" aria-hidden="true">+</span>
+        </button>
+        <div class="disc-panel" id="disc-panel-2" hidden><p>본문에 기재된 회사 지표, 시장·조직 현황, 소득(과세표준), 수수료 및 지원제도는 제공된 직무안내서에 수록된 작성·공시 기준 시점의 자료입니다. 각 수치의 기준일과 출처는 해당 항목에 표시하였으며, 현재 기준과 다를 수 있습니다.</p><p>수수료·보상·활동지원제도는 회사 정책, 보험영업지침, 위촉 조건, 개인 실적, 교육 이수 및 계약 유지 조건 등에 따라 변경되거나 지급되지 않을 수 있습니다. 지급된 수수료 및 지원금은 회사 기준에 따라 정산 또는 환수될 수 있습니다.</p><p>과거 실적과 성공 사례는 미래의 소득이나 성과를 보장하지 않습니다. 구체적인 위촉 요건, 업무 범위, 자격, 교육·지원 제도, 수수료·보상 및 환수 조건은 최신 공식 안내와 위촉 계약을 통해 반드시 확인하시기 바랍니다. 세무·법률 관련 사항은 담당 세무사·변호사 등 해당 분야 전문가의 별도 검토가 필요합니다.</p></div>
+      </div>
+      <div class="disc-item">
+        <button type="button" class="disc-trigger" aria-expanded="false" aria-controls="disc-panel-3">
+          <span class="disc-title-wrap"><span class="disc-badge" aria-hidden="true">03</span><span>법적 · 상품 · 시점 고지</span></span><span class="disc-sign" aria-hidden="true">+</span>
+        </button>
+        <div class="disc-panel" id="disc-panel-3" hidden><p>보험상품 및 금융서비스의 제공은 관련 법령과 자격·등록 요건을 따르며, 본 페이지의 설명만으로 특정 보험상품 가입이나 세무·법률상 효과가 확정되는 것은 아닙니다.</p><p>※ 본 페이지에 안내된 수수료, 보상 체계, 지원 제도 및 관련 수치는 작성·안내 시점 기준 참고 자료이며, 회사의 정책 변경이나 내부 사정에 따라 달라질 수 있습니다. 페이지 내 일부 항목은 최신 변경 사항이 즉시 반영되지 않을 수 있으므로, 위촉 계약 조건, 수수료 지급 기준, 세무·비용 처리 등 중요한 최종 사항은 반드시 회사의 공식 안내 및 담당 부서를 통해 확인하시기 바랍니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 </main><div class="mobile-bar"><a href="https://onoffmix.com/" target="_blank" rel="noopener">세미나 신청</a><a href="https://open.kakao.com/o/sVBtIkQi" target="_blank" rel="noopener">카카오 문의</a><a class="js-save-vcf" href="#contact" role="button">연락처 저장</a></div><footer class="footer"><div class="wrap"><span>GFC · GROUP FINANCIAL CONSULTANT</span><span>위촉 컨설턴트 직무 및 세미나 안내 · 수치와 제도는 기준 시점 및 회사 정책에 따라 달라질 수 있습니다.</span></div></footer>
 <script>
 const galleries={lounge:{files:['lounge03.webp','lounge01.webp','lounge02.webp','lounge04.webp','lounge05.webp','lounge06.webp'],label:'LOUNGE'},kang:{files:['kang_lecture06.webp','kang_lecture01.webp','kang_lecture02.webp','kang_lecture03.webp','kang_lecture04.webp','kang_lecture05.webp','kang_lecture07.webp'],label:'SPECIAL LECTURE'},job:{files:['job_lecture05.webp','job_lecture01.webp','job_lecture02.webp','job_lecture03.webp','job_lecture04.webp','job_lecture06.webp'],label:'GFC JOB SEMINAR'}};
@@ -140,4 +484,6 @@ Object.entries(galleries).forEach(([key,data])=>{const main=document.getElementB
   <span>카카오 상담</span>
 </a>
 <style id="seminar-modal-style">.seminar-modal-backdrop{display:none;position:fixed;inset:0;z-index:100;background:rgba(9,19,33,.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}.seminar-modal-backdrop.open{display:flex}.seminar-modal{width:min(540px,100%);background:#fff;color:var(--navy,#101d31);border-radius:14px;padding:28px 26px;box-shadow:0 24px 60px rgba(9,19,33,.4);position:relative}.seminar-modal-close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:24px;line-height:1;color:#6c7785;cursor:pointer}.seminar-modal h3{margin:0 0 8px;font-size:20px;font-weight:700}.seminar-modal .sm-desc{margin:0 0 18px;font-size:13px;color:#596575;line-height:1.6}.sm-card{border:1px solid #d9d6ce;border-radius:10px;padding:16px 18px;margin-bottom:12px;background:#f8f7f3}.sm-card strong{display:block;font-size:14px;margin-bottom:6px;color:var(--navy,#101d31)}.sm-card p{margin:0 0 12px;font-size:12px;color:#596575;line-height:1.65}.sm-keywords{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px dashed #b89a5a;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;color:#7a6024;margin-bottom:10px}.sm-copy{border:0;background:#101d31;color:#fff;font-size:11px;padding:4px 8px;border-radius:4px;cursor:pointer}.sm-btn{display:inline-block;padding:10px 16px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none}.sm-btn-gold{background:var(--gold,#b89a5a);color:#fff}.sm-btn-navy{background:var(--navy,#101d31);color:#fff}</style><div class="seminar-modal-backdrop" id="seminarModal" aria-hidden="true"><div class="seminar-modal" role="dialog" aria-modal="true" aria-labelledby="seminarModalTitle"><button type="button" class="seminar-modal-close" id="seminarModalClose" aria-label="Close">&times;</button><h3 id="seminarModalTitle">세미나 신청 권역을 선택해 주세요</h3><p class="sm-desc">원활한 안내를 위해 희망 지역에 따라 신청 경로를 나누어 운영하고 있습니다.</p><div class="sm-card"><strong>① 서울 · 경기 (서울 시청 인근 매주 개최)</strong><p>온오프믹스 접속 후 아래 검색어를 입력하여 원하는 날짜의 세미나를 선택해 주세요.</p><div class="sm-keywords"><span>잡세미나</span> / <span>JOB SEMINAR</span><button type="button" class="sm-copy" id="copyKeywordBtn">복사</button></div><br><a class="sm-btn sm-btn-gold" href="https://onoffmix.com/" target="_blank" rel="noopener noreferrer">행사 안내 / 예약 사이트 이동 ↗</a></div><div class="sm-card" style="margin-bottom:0"><strong>② 인천 · 충청 · 호남 · 영남 · 제주</strong><p>지역별 일정·장소·운영 방식이 다름으므로, 간단한 설문을 남겨주시면 희망 권역에 맞는 지점 담당자와 연결해 상세히 안내드리겠습니다.</p><a class="sm-btn sm-btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLSfdYxyvSD8PJg2I83blWL5f38LK6zxxTRMn3rN1XQ40VeuqAg/viewform" target="_blank" rel="noopener noreferrer">지역별 세미나 안내 신청하기 ↗</a></div></div></div><script id="seminar-modal-script">(function(){var m=document.getElementById("seminarModal"),c=document.getElementById("seminarModalClose"),b=document.getElementById("copyKeywordBtn");document.querySelectorAll(".js-open-seminar-modal").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault();m.classList.add("open");m.setAttribute("aria-hidden","false")})});function hide(){m.classList.remove("open");m.setAttribute("aria-hidden","true")}c.addEventListener("click",hide);m.addEventListener("click",function(e){if(e.target===m)hide()});document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});b.addEventListener("click",function(){if(navigator.clipboard){navigator.clipboard.writeText("잡세미나").then(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="복사"},1500)})}})})();</script>
+
+<script id="disc-acc-script">(function(){document.querySelectorAll(".disc-trigger").forEach(function(btn){btn.addEventListener("click",function(){var id=btn.getAttribute("aria-controls"),panel=document.getElementById(id);if(!panel)return;var open=panel.hasAttribute("hidden");if(open){panel.removeAttribute("hidden");btn.setAttribute("aria-expanded","true");btn.querySelector(".disc-sign").textContent="-"}else{panel.setAttribute("hidden","");btn.setAttribute("aria-expanded","false");btn.querySelector(".disc-sign").textContent="+"}})})})();</script>
 </body></html>
