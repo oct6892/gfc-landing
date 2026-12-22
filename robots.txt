@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oct6892.github.io/gfc-landing/sitemap.xml
